@@ -7,14 +7,23 @@ import { Toaster } from "react-hot-toast";
 
 function App() {
   return (
-    <div>
+    <div className="min-h-screen bg-ink">
       <Routes>
         <Route path="/portfolio" element={<Home />} />
         <Route path="/portfolio/experience" element={<Experience />} />
         <Route path="/portfolio/projects" element={<Projects />} />
         <Route path="/portfolio/*" element={<Error />} />
       </Routes>
-      <Toaster />
+      <Toaster
+        toastOptions={{
+          style: {
+            background: "#211f23",
+            color: "#fff",
+            border: "1px solid rgba(255,255,255,0.12)",
+            borderRadius: "9999px",
+          },
+        }}
+      />
     </div>
   );
 }

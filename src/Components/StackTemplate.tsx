@@ -1,29 +1,34 @@
-
-interface type{
-    Title: string;
-    Data: Array<data>;
+interface type {
+  Title: string;
+  Data: Array<data>;
 }
-export interface data{
-    image: string;
-    name: string;
+export interface data {
+  image: string;
+  name: string;
 }
 
-function StackTemplate({Title,Data}:type) {
-    function renderer(){
-        return(
-            Data.map(data=> <div className="flex flex-row py-2 items-center"><div className="px-2"><img className="h-[35px] rounded-full" src={data.image} alt={data.name} /></div><div>{data.name}</div></div>)
-        );
-    }
+function StackTemplate({ Title, Data }: type) {
   return (
-    <div className=" w-[250px] border rounded-md border-gray-400 p-3">
-        <div>
-            <h1 className="text-2xl">{Title}</h1>
-            <div className=" flex flex-col p-3 text-xl">
-                {renderer()}
-            </div>
-        </div>
+    <div className="stack-card">
+      <h2 className="mb-3 text-lg font-semibold text-white md:text-xl">
+        {Title}
+      </h2>
+      <div className="flex flex-col gap-2.5">
+        {Data.map((item) => (
+          <div key={item.name} className="flex items-center gap-3">
+            <img
+              className="h-8 w-8 rounded-full object-cover"
+              src={item.image}
+              alt={item.name}
+            />
+            <span className="text-sm text-white/90 md:text-base">
+              {item.name}
+            </span>
+          </div>
+        ))}
+      </div>
     </div>
-  )
+  );
 }
 
-export default StackTemplate
+export default StackTemplate;

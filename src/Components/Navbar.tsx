@@ -1,55 +1,70 @@
-import { BsGithub } from "react-icons/bs";
-import { BsLinkedin } from "react-icons/bs";
-import { useNavigate } from "react-router-dom";
+import { BsGithub, BsLinkedin } from "react-icons/bs";
+import { useLocation, useNavigate } from "react-router-dom";
 
 function Navbar() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const isHome =
+    location.pathname === "/portfolio" || location.pathname === "/portfolio/";
+
+  const linkClass = (active: boolean) =>
+    `nav-link ${active ? "is-active" : ""}`;
+
   return (
-    <div className="hidden md:block">
-      <div className="flex  justify-center md:p-8">
-        <div className="flex flex-row justify-around items-center w-auto bg-[#211F23] font-Raleway text-xl text-purple-400 rounded-full p-3 md:p-6">
-          <div className="cursor-pointer px-2">
-            <span
-              onClick={() => {
-                navigate("/portfolio/");
-              }}
-            >
-              Krish
-            </span>
-          </div>
-          <div className="cursor-pointer px-2">
-            <span onClick={() => navigate("/portfolio/experience")}>
-              experience
-            </span>
-          </div>
-          <div className="cursor-pointer px-2">
-            <span
-              onClick={() => {
-                navigate("/portfolio/projects");
-              }}
-            >
-              projects
-            </span>
-          </div>
-          <div className="flex justify-center px-2">
-            <div className="px-2">
-              <a href="https://github.com/krish858">
-                <span className="cursor-pointer">
-                  <BsGithub />
-                </span>
-              </a>
-            </div>
-            <div className="px-2">
-              <a href="https://www.linkedin.com/in/krishpandey858/">
-                <span className="cursor-pointer">
-                  <BsLinkedin />
-                </span>
-              </a>
-            </div>
-          </div>
+    <header className="sticky top-0 z-40 flex w-full justify-center px-4 pt-5 md:pt-8">
+      <nav className="nav-pill fade-up max-w-full flex-wrap justify-center" aria-label="Primary">
+        {!isHome && (
+          <button
+            type="button"
+            className="nav-link mr-1 !normal-case"
+            onClick={() => navigate("/portfolio/")}
+          >
+            &lt; back
+          </button>
+        )}
+        <button
+          type="button"
+          className={linkClass(isHome)}
+          onClick={() => navigate("/portfolio/")}
+        >
+          Krish
+        </button>
+        <button
+          type="button"
+          className={linkClass(location.pathname.includes("/experience"))}
+          onClick={() => navigate("/portfolio/experience")}
+        >
+          experience
+        </button>
+        <button
+          type="button"
+          className={linkClass(location.pathname.includes("/projects"))}
+          onClick={() => navigate("/portfolio/projects")}
+        >
+          projects
+        </button>
+        <div className="ml-1 flex items-center gap-2 border-l border-white/10 pl-3 text-violet-link">
+          <a
+            href="https://github.com/krish858"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            className="rounded-full p-1.5 transition-colors duration-300 hover:bg-white/10 hover:text-white"
+          >
+            <BsGithub className="h-4 w-4" />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/krishpandey858/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            className="rounded-full p-1.5 transition-colors duration-300 hover:bg-white/10 hover:text-white"
+          >
+            <BsLinkedin className="h-4 w-4" />
+          </a>
         </div>
-      </div>
-    </div>
+      </nav>
+    </header>
   );
 }
 

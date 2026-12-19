@@ -1,19 +1,41 @@
-interface card{
-    image: string,
-    Title: string,
+interface card {
+  image: string;
+  Title: string;
+  tone?: string;
 }
 
+const tones: Record<string, string> = {
+  JavaScript: "#c3c99e",
+  TypeScript: "#7d9ca5",
+  "React-js": "#8aa4b0",
+  "Next-js": "#c2c2c2",
+  Native: "#c0e6d7",
+};
 
-function Card({image,Title}:card) {
+function Card({ image, Title, tone }: card) {
+  const background = tone || tones[Title] || "#2a2433";
+  const darkText = ["#c3c99e", "#c2c2c2", "#c0e6d7", "#8aa4b0", "#7d9ca5"].includes(
+    background
+  );
+
   return (
-    <div className="flex md:flex-shrink-0 p-4">
-        <div className="flex w-[175px] flex-col text-white border rounded-3xl border-gray-400 text-3xl p-4">
-            <img src={image} alt={Title} className="h-[50px] w-[50px] rounded-md my-4" />
-            <h1 className="pb-2">{Title}</h1>
-        </div>
+    <div className="flex shrink-0 p-2 md:p-3">
+      <div className="xp-card" style={{ background }}>
+        <img
+          src={image}
+          alt={Title}
+          className="h-12 w-12 rounded-xl object-contain"
+        />
+        <h1
+          className={`text-2xl font-semibold tracking-tight ${
+            darkText ? "text-ink" : "text-white"
+          }`}
+        >
+          {Title}
+        </h1>
+      </div>
     </div>
-    
-  )
+  );
 }
 
-export default Card
+export default Card;

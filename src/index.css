@@ -4,10 +4,246 @@
 @tailwind components;
 @tailwind utilities;
 
-html,body,#root{
-    margin: 0%;
-    padding: 0%;
-    height: 100%;
-    width: 100%;
-    background: #000;
+:root {
+  --bg: #050505;
+  --bg-elevated: #0c0c0e;
+  --surface: #211f23;
+  --surface-soft: rgba(33, 31, 35, 0.72);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --text: #ffffff;
+  --text-muted: #9ca3af;
+  --text-soft: #cbd5e1;
+  --accent-soft: #c69aff;
+  --accent: #9f53ff;
+  --accent-deep: #6104d6;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-card: 1.5rem;
+  --radius-pill: 9999px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Raleway, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(159, 83, 255, 0.35);
+  color: #fff;
+}
+
+@layer components {
+  .page-shell {
+    @apply relative min-h-screen w-full overflow-x-hidden;
+    background:
+      radial-gradient(ellipse 70% 45% at 80% 8%, rgba(97, 4, 214, 0.22), transparent 55%),
+      radial-gradient(ellipse 55% 40% at 12% 18%, rgba(198, 154, 255, 0.12), transparent 50%),
+      radial-gradient(ellipse 50% 35% at 50% 100%, rgba(159, 83, 255, 0.08), transparent 55%),
+      var(--bg);
+  }
+
+  .nav-pill {
+    @apply flex items-center gap-1.5 rounded-full px-3 py-2 md:gap-2 md:px-5 md:py-3;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .nav-link {
+    @apply cursor-pointer rounded-full px-2.5 py-1.5 text-sm capitalize transition-colors duration-300 sm:px-3 md:text-base;
+    color: var(--accent-soft);
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-300;
+    background: #fff;
+    color: #0a0a0a;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300;
+    color: var(--accent-soft);
+    border: 1px solid transparent;
+  }
+
+  .btn-ghost:hover {
+    color: #fff;
+    border-color: var(--border-strong);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center rounded-full px-6 py-2.5 text-sm font-semibold text-white transition-all duration-300;
+    background: var(--accent);
+    box-shadow: 0 10px 28px rgba(159, 83, 255, 0.28);
+  }
+
+  .btn-accent:hover {
+    transform: translateY(-1px);
+    background: #8b3ff0;
+    box-shadow: 0 14px 32px rgba(159, 83, 255, 0.4);
+  }
+
+  .surface-card {
+    @apply relative overflow-hidden transition-all duration-300;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(33, 31, 35, 0.9), rgba(12, 12, 14, 0.85));
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .surface-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .xp-card {
+    @apply flex w-[160px] shrink-0 flex-col justify-between p-5 transition-all duration-300 md:w-[200px] md:p-6;
+    border-radius: 2.25rem;
+    min-height: 180px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+  }
+
+  .xp-card:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.4);
+  }
+
+  .stack-card {
+    @apply w-[240px] shrink-0 p-4 md:w-[250px];
+    border-radius: 1.25rem;
+    border: 1px solid var(--border);
+    background: rgba(33, 31, 35, 0.65);
+    backdrop-filter: blur(10px);
+  }
+
+  .hero-blob {
+    position: relative;
+    width: min(340px, 78vw);
+    aspect-ratio: 0.9;
+    border-radius: 62% 38% 48% 52% / 48% 42% 58% 52%;
+    background:
+      radial-gradient(circle at 35% 30%, rgba(198, 154, 255, 0.35), transparent 45%),
+      radial-gradient(circle at 70% 65%, rgba(97, 4, 214, 0.45), transparent 50%),
+      linear-gradient(160deg, #2a2433 0%, #121016 55%, #09080b 100%);
+    box-shadow:
+      0 0 60px rgba(159, 83, 255, 0.25),
+      inset 0 0 40px rgba(198, 154, 255, 0.12);
+    animation: blob-morph 10s var(--ease-out) infinite alternate;
+  }
+
+  .hero-blob::after {
+    content: '';
+    position: absolute;
+    inset: 18%;
+    border-radius: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.08), transparent 65%);
+  }
+
+  .section-title {
+    @apply font-semibold tracking-tight text-white;
+  }
+
+  .muted {
+    color: var(--text-muted);
+  }
+
+  .fade-up {
+    animation: fade-up 0.7s var(--ease-out) both;
+  }
+
+  .fade-up-delay-1 {
+    animation-delay: 0.08s;
+  }
+
+  .fade-up-delay-2 {
+    animation-delay: 0.16s;
+  }
+
+  .fade-up-delay-3 {
+    animation-delay: 0.24s;
+  }
+
+  .word-stack h1 {
+    @apply font-semibold tracking-tight transition-transform duration-300;
+    line-height: 1.05;
+  }
+
+  .word-stack h1:hover {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blob-morph {
+  0% {
+    border-radius: 62% 38% 48% 52% / 48% 42% 58% 52%;
+  }
+  50% {
+    border-radius: 48% 52% 58% 42% / 55% 45% 55% 45%;
+  }
+  100% {
+    border-radius: 55% 45% 42% 58% / 42% 58% 42% 58%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .hero-blob,
+  .xp-card,
+  .surface-card,
+  .btn-primary,
+  .btn-accent,
+  .btn-ghost {
+    animation: none !important;
+    transition: none !important;
+  }
 }
