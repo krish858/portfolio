@@ -24,7 +24,9 @@ function Card({ image, Title, tone }: card) {
         <img
           src={image}
           alt={Title}
-          className="h-12 w-12 rounded-xl object-contain"
+          className={`h-12 w-12 object-contain ${
+            Title === "Next-js" ? "rounded-full bg-[#c2c2c2]" : "rounded-xl"
+          }`}
         />
         <h1
           className={`text-2xl font-semibold tracking-tight ${
