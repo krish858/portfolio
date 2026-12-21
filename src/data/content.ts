@@ -24,7 +24,7 @@ export const projects = [
 export const skills = [
   {
     group: "Backend",
-    items: ["Node", "Express", "Hono", "Prisma"],
+    items: ["Node", "Express", "Hono", "Prisma", "PostgreSQL", "MongoDB"],
   },
   {
     group: "Languages",
@@ -53,4 +53,5 @@ export const links = {
   github: "https://github.com/krish858",
   linkedin: "https://www.linkedin.com/in/krishpandey858/",
   x: "https://x.com/krshbuilds",
+  email: "mailto:krishdevcontact@gmail.com",
 };
