@@ -1,4 +1,4 @@
-import { BsGithub, BsLinkedin, BsTwitterX } from "react-icons/bs";
+import { BsEnvelope, BsGithub, BsLinkedin, BsTwitterX } from "react-icons/bs";
 import { links, profile, projects, skills } from "../data/content";
 
 function Home() {
@@ -50,6 +50,15 @@ function Home() {
                     Contact
                   </h2>
                   <ul className="mt-3 flex flex-col gap-2 text-sm">
+                    <li>
+                      <a
+                        href={links.email}
+                        className="inline-flex items-center gap-2 text-neutral-200 transition-colors hover:text-white"
+                      >
+                        <BsEnvelope aria-hidden="true" />
+                        krishdevcontact@gmail.com
+                      </a>
+                    </li>
                     <li>
                       <a
                         href={links.github}
