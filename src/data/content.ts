@@ -1,7 +1,7 @@
 export const profile = {
   name: "Krish",
-  role: "Fullstack Developer",
-  bio: "Over time, I've grown into a fullstack developer. I work with teams to define features and build applications.",
+  role: "Software & Hardware Engineer",
+  bio: "Over time, I've grown into building across software and hardware. I work with teams to define features and ship products end to end.",
 };
 
 export const projects = [

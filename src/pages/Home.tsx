@@ -1,29 +1,16 @@
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
 import { BsGithub, BsLinkedin, BsTwitterX } from "react-icons/bs";
-import Navbar from "../Components/Navbar";
 import { links, profile, projects, skills } from "../data/content";
 
 function Home() {
-  const location = useLocation();
-
-  useEffect(() => {
-    const id = location.hash.replace("#", "");
-    if (!id) return;
-    document.getElementById(id)?.scrollIntoView();
-  }, [location.hash]);
-
   return (
     <div className="flex min-h-screen flex-col bg-[#0a0a0a] text-neutral-100">
-      <Navbar />
-
       <div className="flex flex-1 flex-col justify-center">
       <main className="mx-auto w-[min(1080px,92%)] py-5 md:py-6">
         <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(260px,0.7fr)]">
           <div className="grid gap-4">
             <section
               id="intro"
-              className="scroll-mt-20 rounded-2xl border border-white/10 bg-[#141414] p-5 md:p-6"
+              className="rounded-2xl border border-white/10 bg-[#141414] p-5 md:p-6"
             >
               <p className="text-sm text-neutral-400">{profile.role}</p>
               <h1 className="mt-1 text-4xl font-medium tracking-tight text-white">
@@ -34,7 +21,7 @@ function Home() {
               </p>
             </section>
 
-            <section id="projects" className="scroll-mt-20">
+            <section id="projects">
               <h2 className="mb-3 text-xs uppercase tracking-[0.16em] text-neutral-500">
                 Projects
               </h2>
@@ -58,7 +45,7 @@ function Home() {
           <aside className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
             <section
               id="contact"
-              className="scroll-mt-20 rounded-2xl border border-white/10 bg-[#141414] p-4"
+              className="rounded-2xl border border-white/10 bg-[#141414] p-4"
             >
               <h2 className="text-xs uppercase tracking-[0.16em] text-neutral-500">
                 Contact
@@ -102,7 +89,7 @@ function Home() {
 
             <section
               id="resume"
-              className="scroll-mt-20 rounded-2xl border border-white/10 bg-[#141414] p-4"
+              className="rounded-2xl border border-white/10 bg-[#141414] p-4"
             >
               <h2 className="text-xs uppercase tracking-[0.16em] text-neutral-500">
                 Resume
@@ -114,7 +101,7 @@ function Home() {
 
         <section
           id="skills"
-          className="mt-4 scroll-mt-20 rounded-2xl border border-white/10 bg-[#141414] p-4 md:p-5"
+          className="mt-4 rounded-2xl border border-white/10 bg-[#141414] p-4 md:p-5"
         >
           <h2 className="text-xs uppercase tracking-[0.16em] text-neutral-500">Skills</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
