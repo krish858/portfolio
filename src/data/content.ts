@@ -38,11 +38,14 @@ export const skills = [
   {
     group: "DevOps",
     items: [
-      "GitHub Pages",
-      "Nginx",
+      "Git",
       "Docker",
+      "Kubernetes",
+      "Terraform",
+      "Ansible",
+      "AWS",
+      "Nginx",
       "Cloudflare Workers",
-      "Vercel",
     ],
   },
 ];
