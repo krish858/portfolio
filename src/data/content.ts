@@ -1,0 +1,57 @@
+export const profile = {
+  name: "Krish",
+  role: "Fullstack Developer",
+  bio: "Over time, I've grown into a fullstack developer. I work with teams to define features and build applications.",
+};
+
+export const projects = [
+  {
+    title: "0xLatch",
+    description: "Hardware wallet and approval gateway for AI agents",
+    href: "https://github.com/krish858/0xLatch",
+  },
+  {
+    title: "xGate",
+    description: "Pay-per-use crypto payments for APIs and WebSockets",
+    href: "https://github.com/krish858/xGate",
+  },
+  {
+    title: "anomaly_detection",
+    description: "ML firewall that flags malicious HTTP requests",
+    href: "https://github.com/krish858/anomaly_detection",
+  },
+];
+
+export const skills = [
+  {
+    group: "Backend",
+    items: ["Node", "Express", "Hono", "Prisma"],
+  },
+  {
+    group: "Languages",
+    items: ["JavaScript", "TypeScript", "Bash", "Python", "Java"],
+  },
+  {
+    group: "Frontend",
+    items: ["React", "React Native", "Vite", "Next.js"],
+  },
+  {
+    group: "DevOps",
+    items: [
+      "Git",
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "Ansible",
+      "AWS",
+      "Nginx",
+      "Cloudflare Workers",
+    ],
+  },
+];
+
+export const links = {
+  github: "https://github.com/krish858",
+  linkedin: "https://www.linkedin.com/in/krishpandey858/",
+  x: null as string | null,
+};
