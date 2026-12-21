@@ -6,9 +6,9 @@ export const profile = {
 
 export const projects = [
   {
-    title: "anomaly_detection",
-    description: "ML firewall that flags malicious HTTP requests",
-    href: "https://github.com/krish858/anomaly_detection",
+    title: "0xLatch",
+    description: "Hardware wallet and approval gateway for AI agents",
+    href: "https://github.com/krish858/0xLatch",
   },
   {
     title: "xGate",
@@ -16,9 +16,9 @@ export const projects = [
     href: "https://github.com/krish858/xGate",
   },
   {
-    title: "0xLatch",
-    description: "Hardware wallet and approval gateway for AI agents",
-    href: "https://github.com/krish858/0xLatch",
+    title: "anomaly_detection",
+    description: "ML firewall that flags malicious HTTP requests",
+    href: "https://github.com/krish858/anomaly_detection",
   },
 ];
 

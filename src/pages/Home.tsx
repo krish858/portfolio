@@ -5,7 +5,6 @@ import Navbar from "../Components/Navbar";
 import { links, profile, projects, skills } from "../data/content";
 
 function Home() {
-  const year = new Date().getFullYear();
   const location = useLocation();
 
   useEffect(() => {
@@ -56,7 +55,7 @@ function Home() {
             </section>
           </div>
 
-          <aside className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+          <aside className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
             <section
               id="contact"
               className="scroll-mt-20 rounded-2xl border border-white/10 bg-[#141414] p-4"
@@ -100,16 +99,6 @@ function Home() {
             </section>
 
             <section
-              id="education"
-              className="scroll-mt-20 rounded-2xl border border-white/10 bg-[#141414] p-4"
-            >
-              <h2 className="text-xs uppercase tracking-[0.16em] text-neutral-500">
-                Education
-              </h2>
-              <p className="mt-2 text-sm text-neutral-400">Details will be added here.</p>
-            </section>
-
-            <section
               id="resume"
               className="scroll-mt-20 rounded-2xl border border-white/10 bg-[#141414] p-4"
             >
@@ -145,10 +134,6 @@ function Home() {
           </div>
         </section>
       </main>
-
-      <footer className="mx-auto w-[min(1080px,92%)] pb-5 text-xs text-neutral-600">
-        krish858 © {year}
-      </footer>
       </div>
     </div>
   );
