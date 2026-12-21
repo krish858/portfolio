@@ -6,19 +6,19 @@ export const profile = {
 
 export const projects = [
   {
-    title: "Hlm4",
-    description: "HLS to MP4 converter",
-    href: "https://github.com/krish858/Hls-M3U8-to-MP4",
+    title: "anomaly_detection",
+    description: "ML firewall that flags malicious HTTP requests",
+    href: "https://github.com/krish858/anomaly_detection",
   },
   {
-    title: "Medium clone",
-    description: "A simple blog site",
-    href: "https://github.com/krish858/react-blogs-app",
+    title: "xGate",
+    description: "Pay-per-use crypto payments for APIs and WebSockets",
+    href: "https://github.com/krish858/xGate",
   },
   {
-    title: "Link shortener",
-    description: "Tool to shorten a URL",
-    href: "https://github.com/krish858/MiniProjects/tree/main/Link_Shortner",
+    title: "0xLatch",
+    description: "Hardware wallet and approval gateway for AI agents",
+    href: "https://github.com/krish858/0xLatch",
   },
 ];
 

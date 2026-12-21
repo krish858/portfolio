@@ -39,17 +39,17 @@ function Home() {
               <h2 className="mb-3 text-xs uppercase tracking-[0.16em] text-neutral-500">
                 Projects
               </h2>
-              <div className="grid gap-3 sm:grid-cols-3">
+              <div className="grid gap-3 sm:grid-cols-3 sm:items-stretch">
                 {projects.map((project) => (
                   <a
                     key={project.title}
                     href={project.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="rounded-2xl border border-white/10 bg-[#141414] px-4 py-3 transition-colors hover:border-white/25"
+                    className="flex h-full flex-col rounded-2xl border border-white/10 bg-[#141414] px-4 py-3 transition-colors hover:border-white/25"
                   >
                     <h3 className="text-sm font-medium text-white">{project.title}</h3>
-                    <p className="mt-1 text-sm text-neutral-400">{project.description}</p>
+                    <p className="mt-1 text-sm leading-5 text-neutral-400">{project.description}</p>
                   </a>
                 ))}
               </div>
