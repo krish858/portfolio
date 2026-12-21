@@ -1,6 +1,5 @@
 export const profile = {
   name: "Krish",
-  role: "Software & Hardware Engineer",
   bio: "Over time, I've grown into building across software and hardware. I work with teams to define features and ship products end to end.",
 };
 

@@ -12,8 +12,7 @@ function Home() {
               id="intro"
               className="rounded-2xl border border-white/10 bg-[#141414] p-5 md:p-6"
             >
-              <p className="text-sm text-neutral-400">{profile.role}</p>
-              <h1 className="mt-1 text-4xl font-medium tracking-tight text-white">
+              <h1 className="text-4xl font-medium tracking-tight text-white">
                 {profile.name}
               </h1>
               <p className="mt-3 max-w-xl text-base leading-7 text-neutral-300">
