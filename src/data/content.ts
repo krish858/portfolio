@@ -53,5 +53,5 @@ export const skills = [
 export const links = {
   github: "https://github.com/krish858",
   linkedin: "https://www.linkedin.com/in/krishpandey858/",
-  x: null as string | null,
+  x: "https://x.com/krshbuilds",
 };

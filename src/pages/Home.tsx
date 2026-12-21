@@ -87,13 +87,15 @@ function Home() {
                   </a>
                 </li>
                 <li>
-                  <span
-                    className="inline-flex items-center gap-2 text-neutral-500"
-                    aria-label="X, coming soon"
+                  <a
+                    href={links.x}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 text-neutral-200 transition-colors hover:text-white"
                   >
                     <BsTwitterX aria-hidden="true" />
-                    Coming soon
-                  </span>
+                    X
+                  </a>
                 </li>
               </ul>
             </section>
