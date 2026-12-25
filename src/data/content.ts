@@ -54,4 +54,5 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/krishpandey858/",
   x: "https://x.com/krshbuilds",
   email: "mailto:krishdevcontact@gmail.com",
+  resume: `${import.meta.env.BASE_URL}Krish_Pandey_Resume.pdf`,
 };

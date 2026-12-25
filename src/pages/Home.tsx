@@ -1,4 +1,4 @@
-import { BsEnvelope, BsGithub, BsLinkedin, BsTwitterX } from "react-icons/bs";
+import { BsEnvelope, BsFileEarmarkPdf, BsGithub, BsLinkedin, BsTwitterX } from "react-icons/bs";
 import { links, profile, projects, skills } from "../data/content";
 
 function Home() {
@@ -99,7 +99,15 @@ function Home() {
                   <h2 className="text-xs uppercase tracking-[0.16em] text-neutral-500">
                     Resume
                   </h2>
-                  <p className="mt-2 text-sm text-neutral-400">File not available yet.</p>
+                  <a
+                    href={links.resume}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-2 inline-flex items-center gap-2 text-sm text-neutral-200 transition-colors hover:text-white"
+                  >
+                    <BsFileEarmarkPdf aria-hidden="true" />
+                    View resume
+                  </a>
                 </div>
               </section>
             </aside>
