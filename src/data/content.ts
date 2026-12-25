@@ -28,7 +28,7 @@ export const skills = [
   },
   {
     group: "Languages",
-    items: ["JavaScript", "TypeScript", "Bash", "Python", "Java"],
+    items: ["JavaScript", "TypeScript", "Bash", "Python", "Java", "C++"],
   },
   {
     group: "Frontend",
